@@ -112,3 +112,16 @@ export interface EntryThemeRow {
   entry_id: string;
   theme_id: string;
 }
+
+/**
+ * Interface for the database adapter.
+ * In production this wraps expo-sqlite, in tests this wraps better-sqlite3.
+ * This abstraction allows repositories to work in both environments.
+ */
+export interface DatabaseAdapter {
+  prepare(sql: string): {
+    get(...params: unknown[]): unknown;
+    all(...params: unknown[]): unknown[];
+    run(...params: unknown[]): { changes: number; lastInsertRowid: number | bigint };
+  };
+}

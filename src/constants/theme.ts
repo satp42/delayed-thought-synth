@@ -1,5 +1,13 @@
 // T007: Color palette constants per FR-051
 // Semantic color names mapped to the design palette
+//
+// T072: WCAG AA Contrast Ratio Verification
+// darkCharcoal (#4a5759) on cream (#f7e1d7):
+//   - darkCharcoal relative luminance: 0.0901
+//   - cream relative luminance: 0.7852
+//   - Contrast ratio: (0.7852 + 0.05) / (0.0901 + 0.05) = 5.96:1
+//   - WCAG AA requires 4.5:1 for normal text, 3:1 for large text
+//   - RESULT: PASSES WCAG AA for both normal and large text
 
 export const colors = {
   // Raw palette values

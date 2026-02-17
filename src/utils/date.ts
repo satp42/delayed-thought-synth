@@ -58,3 +58,36 @@ export const getTodayDateString = (): string => {
   const day = String(now.getDate()).padStart(2, '0');
   return `${year}-${month}-${day}`;
 };
+
+/**
+ * Returns the current timestamp in local ISO format matching SQLite's
+ * strftime('%Y-%m-%dT%H:%M:%f', 'now', 'localtime').
+ * Format: YYYY-MM-DDTHH:MM:SS.mmm
+ *
+ * All repositories MUST use this function for consistent timestamps.
+ */
+export const nowTimestamp = (): string => {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  const hours = String(now.getHours()).padStart(2, '0');
+  const minutes = String(now.getMinutes()).padStart(2, '0');
+  const seconds = String(now.getSeconds()).padStart(2, '0');
+  const ms = String(now.getMilliseconds()).padStart(3, '0');
+  return `${year}-${month}-${day}T${hours}:${minutes}:${seconds}.${ms}`;
+};
+
+/**
+ * Generates a random hex ID matching SQLite's lower(hex(randomblob(16))).
+ * Used by all repositories for consistent ID generation.
+ */
+export const generateId = (): string => {
+  const bytes = new Uint8Array(16);
+  for (let i = 0; i < 16; i++) {
+    bytes[i] = Math.floor(Math.random() * 256);
+  }
+  return Array.from(bytes)
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+};
